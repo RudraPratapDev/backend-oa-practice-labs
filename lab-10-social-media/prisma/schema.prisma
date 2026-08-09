@@ -1,0 +1,34 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id
+  username  String
+  followers Follow[] @relation("UserFollowers")
+  following Follow[] @relation("UserFollowing")
+  posts     Post[]
+}
+
+model Follow {
+  id          Int    @id @default(autoincrement())
+  followerId  String
+  followingId String
+  follower    User   @relation("UserFollowing", fields: [followerId], references: [id])
+  following   User   @relation("UserFollowers", fields: [followingId], references: [id])
+  
+  // BUG 2: Missing unique constraint on [followerId, followingId]
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  authorId  String
+  content   String
+  createdAt DateTime @default(now())
+  author    User     @relation(fields: [authorId], references: [id])
+}

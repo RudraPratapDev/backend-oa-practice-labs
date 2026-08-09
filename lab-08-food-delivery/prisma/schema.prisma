@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MenuItem {
+  id       Int        @id @default(autoincrement())
+  name     String
+  price    Float
+  cartItems CartItem[]
+}
+
+model CartItem {
+  id         Int      @id @default(autoincrement())
+  userId     String
+  menuItemId Int
+  quantity   Int
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+}
+
+model Order {
+  id         Int      @id @default(autoincrement())
+  userId     String
+  status     String   @default("PENDING")
+  totalPrice Float
+  createdAt  DateTime @default(now())
+}

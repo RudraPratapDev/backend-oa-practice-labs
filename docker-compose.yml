@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  postgres-lab02:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: lab02
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata-lab02:/var/lib/postgresql/data
+
+  postgres-lab04:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: lab04
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata-lab04:/var/lib/postgresql/data
+
+  postgres-lab06:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: lab06
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata-lab06:/var/lib/postgresql/data
+
+  postgres-lab08:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: lab08
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata-lab08:/var/lib/postgresql/data
+
+  postgres-lab10:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: lab10
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata-lab10:/var/lib/postgresql/data
+
+  mongodb:
+    image: mongo:6
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+volumes:
+  pgdata-lab02:
+  pgdata-lab04:
+  pgdata-lab06:
+  pgdata-lab08:
+  pgdata-lab10:
+  mongodata:
